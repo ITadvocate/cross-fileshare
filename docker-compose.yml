@@ -1,0 +1,13 @@
+services:
+  bridgeshare:
+    build: .
+    container_name: bridgeshare
+    ports:
+      - "6001:6001"
+    volumes:
+      - bridgeshare-data:/app/app-data
+      - ./mounted-files:/app/mounted-files
+    restart: unless-stopped
+
+volumes:
+  bridgeshare-data:
